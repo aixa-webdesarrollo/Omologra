@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style copy.css" />
+  <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
@@ -478,6 +478,38 @@
       </div>
     </div>
 
-    <script src="js/script copy.js"></script>
+<div id="modalMotor" class="modal-overlay" onclick="cerrarModalMotor(event)">
+  <div class="modal-contenido">
+    <button class="modal-cerrar" onclick="cerrarModalMotor(event, true)">✕</button>
+    
+    <div class="modal-grid">
+      <div class="modal-img-box">
+        <span id="modalMarca" class="modal-badge"></span>
+        <img id="modalImagen" src="" alt="Motor">
+      </div>
+      
+      <div class="modal-detalles">
+        <span id="modalUso" class="modal-tag"></span>
+        <h2 id="modalTitulo"></h2>
+        <p id="modalDescripcion"></p>
+        
+        <h4>Especificaciones técnicas</h4>
+        <ul id="modalListaSpecs" class="modal-specs-list"></ul>
+        
+        <div id="modalKitBox" class="modal-kit-box">
+          <strong>¿Qué incluye el kit?</strong>
+          <p id="modalKit"></p>
+        </div>
+        
+        <div class="modal-acciones">
+          <a id="modalBtnPresupuesto" href="#contacto" class="btn-presupuesto-modal" onclick="cerrarModalMotor(event, true)">Solicitar Presupuesto</a>
+          <a id="modalBtnPdf" href="#" target="_blank" class="btn-pdf-modal">📄 Descargar Ficha PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <script src="js/script.js"></script>
   </body>
 </html>
