@@ -121,7 +121,7 @@
   <div class="motor-info">
     <span class="motor-tag">Modelo: DEA Space</span>
     <h3>Seccionales</h3>
-    <p>Apertura suave y silenciosa para tu garaje, con luz LED automática y control inteligente.</p>
+    <p>Apertura vertical silenciosa y segura para tu garaje, con iluminación LED integrada y control total desde tu mando o móvil.</p>
     </div>
   <button class="btn-ver-gama-card" onclick="desplegarGama('seccional', this)">Ver gama seccionales</button>
 </div>
@@ -134,7 +134,7 @@
       <div class="motor-info">
         <span class="motor-tag">Modelo: Nice Wingo 3524</span>
         <h3>Abatibles</h3>
-        <p>Movimiento fluido para puertas de una o dos hojas, con desbloqueo manual ante cortes de luz.</p>
+        <p>Movimiento suave y firme para puertas de una o dos hojas, con desbloqueo manual sencillo ante cualquier corte de luz.</p>
       </div>
       <button class="btn-ver-gama-card" onclick="desplegarGama('abatible', this)">Ver gama abatibles</button>
     </div>
@@ -147,7 +147,7 @@
       <div class="motor-info">
         <span class="motor-tag">Modelo: DEA Livi 600</span>
         <h3>Correderas</h3>
-        <p>Potencia y fiabilidad para deslizar portones sin esfuerzo, con detección automática de obstáculos.</p>
+        <p>Potencia y máxima durabilidad para deslizar portones sin esfuerzo, con sistema inteligente de detección de obstáculos.</p>
       </div>
       <button class="btn-ver-gama-card" onclick="desplegarGama('corredera', this)">Ver gama correderas</button>
     </div>
@@ -160,7 +160,7 @@
       <div class="motor-info">
         <span class="motor-tag">Modelo: Nice K500</span>
         <h3>Enrollables</h3>
-        <p>Automatización rápida y discreta para cierres de comercios y garajes. Olvídate de levantar peso.</p>
+        <p>Automatización rápida y discreta para cierres de comercios o cocheras. Gana comodidad y olvídate de levantar peso.</p>
       </div>
       <button class="btn-ver-gama-card" onclick="desplegarGama('enrollable', this)">Ver gama enrollables</button>
     </div>
@@ -169,22 +169,56 @@
   <!-- ZONA DE EXPANSIÓN INFERIOR DINÁMICA -->
 <div class="paneles-gama-desplegables">
   <div id="gama-seccional" class="gama-desplegable-bloque" style="display: none;">
-    <h3 class="categoria-label-superior">Modelos Puertas Seccionales</h3>
-    <div class="motores-lista-horizontal"></div>
-  </div>
+    <h3 class="categoria-label-superior">
+      <svg class="icono-categoria" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16"/>
+        <path d="M6 21V8h12v13"/>
+        <line x1="6" y1="11.5" x2="18" y2="11.5"/>
+        <line x1="6" y1="15" x2="18" y2="15"/>
+        <line x1="6" y1="18.5" x2="18" y2="18.5"/>
+      </svg>
+      Modelos Puertas Seccionales
+      <p class="descripcion-categoria-motor">Ideales para garajes residenciales y comunitarios; se abren verticalmente quedando paralelas al techo sin ocupar espacio exterior.</p>
+    </h3>
+  <div class="motores-lista-horizontal"></div>
+</div>
 
   <div id="gama-abatible" class="gama-desplegable-bloque" style="display: none;">
-    <h3 class="categoria-label-superior">Modelos Puertas Abatibles</h3>
+    <h3 class="categoria-label-superior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 20V5h18v15"/>
+  <path d="M3 5l6 4v11"/>
+  <path d="M21 5l-6 4v11"/>
+</svg>
+      Modelos Puertas Abatibles
+      <p class="descripcion-categoria-motor">Para puertas de 1 o 2 hojas que giran sobre bisagras hacia el interior o exterior. Solución robusta y silenciosa para viviendas y comunidades.</p>
+    </h3>
     <div class="motores-lista-horizontal"></div>
   </div>
 
   <div id="gama-corredera" class="gama-desplegable-bloque" style="display: none;">
-    <h3 class="categoria-label-superior">Modelos Puertas Correderas</h3>
+    <h3 class="categoria-label-superior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="12" height="13" rx="1"/>
+        <path d="M2 19h20"/>
+        <path d="M17 12h4m-2-2l2 2-2 2"/>
+      </svg>
+      Modelos Puertas Correderas
+      <p class="descripcion-categoria-motor">Para puertas que se deslizan lateralmente sobre un riel. Ideales cuando hay poco espacio de fondo, tanto en garajes particulares como en accesos intensivos.</p>
+    </h3>
     <div class="motores-lista-horizontal"></div>
   </div>
 
   <div id="gama-enrollable" class="gama-desplegable-bloque" style="display: none;">
-    <h3 class="categoria-label-superior">Modelos Persianas Enrollables</h3>
+    <h3 class="categoria-label-superior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="4" width="16" height="4" rx="1"/>
+  <path d="M5 8v12h14V8"/>
+  <path d="M5 12h14M5 16h14"/>
+</svg>
+      Modelos Persianas Enrollables
+      <p class="descripcion-categoria-motor">Para cierres metálicos o persianas de garaje que se enrollan en un eje superior. Aprovechan al máximo la altura y el espacio libre del local o cochera.</p>
+    </h3>
     <div class="motores-lista-horizontal"></div>
   </div>
 </div>

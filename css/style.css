@@ -597,8 +597,9 @@ font-family: var(--font-titles);
 color: var(--text-color);
 font-size: 1.25rem;
 margin: 30px 0 20px 0;
-padding-left: 12px;
-border-left: 4px solid var(--primary-color) !important;
+padding: 10px 15px;
+border: 2px solid var(--secondary-color) !important;
+border-radius: 8px;
 font-weight: bold;
 width: 100%;
 text-align: left;
@@ -1668,6 +1669,47 @@ font-size: 1.4rem;
   border-radius: 2px;
 }
 
+.cabecera-categoria-motor {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 18px;
+    margin: 20px 0 16px 0;
+    border: 1.5px solid var(--secondary-color);
+    border-radius: 8px;
+    background-color: rgba(22, 91, 60, 0.03);
+}
+
+.gama-desplegable-bloque h3.categoria-label-superior {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: var(--text-color);
+    text-align: left !important;
+    line-height: 1.2 !important;
+    flex-shrink: 0;
+}
+
+.descripcion-categoria-motor {
+    margin: 0 !important;
+    padding-left: 18px;
+    border-left: 1px solid rgba(22, 91, 60, 0.2);
+    font-size: 0.82rem !important;
+    color: #5a6560;
+    text-align: left !important;
+    line-height: 1.35 !important;
+}
+
+.gama-desplegable-bloque,
+h3.categoria-label-superior {
+  scroll-margin-top: 120px; /* Ajusta este valor según la altura de tu cabecera/menú */
+}
+
 .btn-cerrar-gama-abajo {
   display: block;
   margin: 30px auto 10px auto; /* Lo centra horizontalmente y le da aire arriba */
@@ -1892,4 +1934,111 @@ font-size: 1.4rem;
   .modal-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* 2. Oculta todas las líneas verdes (en categoría y en motores) */
+.gama-desplegable-bloque h2::after,
+.gama-desplegable-bloque h3::after,
+.gama-desplegable-bloque h4::after,
+.gama-desplegable-bloque h2 *::after,
+.gama-desplegable-bloque h3 *::after,
+.gama-desplegable-bloque h4 *::after,
+.categoria-label-superior::after,
+.categoria-label-superior *::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 3. Centra el nombre del motor con el logotipo y ajusta el scroll en móvil */
+.gama-desplegable-bloque h2:not(.categoria-label-superior),
+.gama-desplegable-bloque h3:not(.categoria-label-superior),
+.gama-desplegable-bloque h4:not(.categoria-label-superior) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1.2 !important;
+  align-self: center !important;
+}
+
+.gama-desplegable-bloque,
+h3.categoria-label-superior {
+  scroll-margin-top: 160px !important;
+}
+
+.categoria-label-superior svg,
+.categoria-label-superior img,
+.categoria-label-superior i,
+.icono-puerta {
+  height: 55px !important;
+  width: 55px !important;
+  max-width: 55px !important;
+  max-height: 55px !important;
+  font-size: 55px !important;
+  padding: 8px;
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 91, 60, 0.2);
+  border-radius: 8px;
+  color: var(--secondary-color);
+  flex-shrink: 0;
+}
+
+/* En móviles: apila el título arriba y la descripción abajo */
+@media (max-width: 768px) {
+  .cabecera-categoria-motor {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    margin: 14px 0 12px 0;
+  }
+
+  .gama-desplegable-bloque h3.categoria-label-superior {
+    font-size: 0.88rem !important;
+    gap: 12px;
+  }
+
+  .categoria-label-superior svg,
+  .categoria-label-superior img,
+  .categoria-label-superior i,
+  .icono-puerta {
+    width: 55px !important; /* Icono grande y reconocible */
+    height: 55px !important;
+    max-width: 55px !important;
+    max-height: 55px !important;
+    font-size: 55px !important;
+  }
+
+  .descripcion-categoria-motor {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(22, 91, 60, 0.15);
+    padding-top: 6px;
+    font-size: 0.76rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+/* 1. Píldora del modelo: en una sola línea para que no desplace el título de Abatibles */
+.motores-grid-cuatro .motor-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* 2. Título de categoría: menos pesado y en un tono oscuro integrado con tu marca */
+.motores-grid-cuatro .motor-info h3 {
+  font-size: 1.05rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  margin: 10px 0 6px 0;
+  line-height: 1.25;
+}
+
+/* 3. Descripción: más ligera y sutil para no competir con el título */
+.motores-grid-cuatro .motor-info p {
+  font-size: 0.84rem;
+  color: #5c6864;
+  line-height: 1.45;
+  margin-bottom: 0;
 }
