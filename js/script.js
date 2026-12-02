@@ -6,6 +6,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA Space",
     imagen: "img/Space.png",
+    pdfManual: "pdfs/Space.pdf",
     etiquetaUso: "Residencial Silencioso",
     specs: [
       { icono: "⚡", label: "Fuerza", valor: "600N / 800N" },
@@ -19,6 +20,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA TEO 700",
     imagen: "img/TEO700.png",
+    pdfManual: "pdfs/TEO700pdf",
     etiquetaUso: "Residencial",
     specs: [
       { icono: "⚡", label: "Fuerza", valor: "700 N" },
@@ -45,6 +47,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Spido 600 / 1000",
     imagen: "img/spido600.png",
+    pdfManual: "pdfs/Spido600.pdf",
     etiquetaUso: "Ultracompacto",
     specs: [
       { icono: "⚡", label: "Fuerza", valor: "600N / 1000N" },
@@ -58,6 +61,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Spider 800 / 1200",
     imagen: "img/spider800.png",
+    pdfManual: "pdfs/Spider800.pdf",
     etiquetaUso: "Conectado / Intensivo",
     specs: [
       { icono: "⚡", label: "Fuerza", valor: "800N / 1200N" },
