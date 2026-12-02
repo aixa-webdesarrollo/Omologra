@@ -77,6 +77,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA Look 320 / 520",
     imagen: "img/DeaLook.png",
+    pdfManual: "pdfs/Look.pdf",
     etiquetaUso: "Residencial",
     specs: [
       { icono: "📏", label: "Hoja máx.", valor: "3,0 m / 5,0 m" },
@@ -90,6 +91,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA Oli (604 a 607)",
     imagen: "img/DeaOli604.png",
+    pdfManual: "pdfs/Oli.pdf",
     etiquetaUso: "Comunitario / Intensivo",
     specs: [
       { icono: "📏", label: "Hoja máx.", valor: "Hasta 6,0 m" },
@@ -103,6 +105,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Wingo 3524",
     imagen: "img/Wingo 3524.png",
+    pdfManual: "pdfs/Wingo3524.pdf",
     etiquetaUso: "Residencial",
     specs: [
       { icono: "📏", label: "Hoja máx.", valor: "Hasta 3,5 m" },
@@ -116,6 +119,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Wingo 2024",
     imagen: "img/Wingo 2024.png",
+    pdfManual: "pdfs/Wingo2024.pdf",
     etiquetaUso: "Residencial",
     specs: [
       { icono: "📏", label: "Hoja máx.", valor: "Hasta 2,0 m" },
@@ -129,6 +133,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Toona 5024 / 5624",
     imagen: "img/Toona5024.png",
+    pdfManual: "pdfs/Toona5024.pdf",
     etiquetaUso: "Intensivo / Comercial",
     specs: [
       { icono: "📏", label: "Hoja máx.", valor: "Hasta 5,0 m" },
@@ -142,6 +147,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Toona 7024",
     imagen: "img/Toona7024.png",
+    pdfManual: "pdfs/Toona7024.pdf",
     etiquetaUso: "Industrial Pesado",
     specs: [
       { icono: "📏", label: "Hoja máx.", valor: "Hasta 7,0 m" },
@@ -157,6 +163,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA Livi 600",
     imagen: "img/DeaLivi.png",
+    pdfManual: "pdfs/DeaLivi.pdf",
     etiquetaUso: "Residencial / Comunitario",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "Hasta 600 kg" },
@@ -184,6 +191,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA Rev 1400",
     imagen: "img/DeaRev1400.png",
+    pdfManual: "pdfs/DeaRev.pdf",
     etiquetaUso: "Comunitario / Intensivo",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "Hasta 1.400 kg" },
@@ -197,6 +205,7 @@ const catalogoMotores = [
     marca: "dea",
     nombre: "DEA Gulliver",
     imagen: "img/DeaGulliver.png",
+    pdfManual: "pdfs/Gulliver.pdf",
     etiquetaUso: "Industrial Severo",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "Hasta 3.000 kg" },
@@ -210,6 +219,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Road 400",
     imagen: "img/NiceRoad.png",
+    pdfManual: "pdfs/Road.pdf",
     etiquetaUso: "Residencial",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "400 kg" },
@@ -223,6 +233,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Robus 400",
     imagen: "img/Robus400.png",
+    pdfManual: "pdfs/Robus400.pdf",
     etiquetaUso: "Residencial Intensivo",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "Hasta 400 kg" },
@@ -236,6 +247,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Robus 600 / 1000",
     imagen: "img/Robus600.png",
+    pdfManual: "pdfs/Robus1000.pdf",
     etiquetaUso: "Comunitario / Comercial",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "600 kg / 1.000 kg" },
@@ -249,6 +261,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice Slight 400",
     imagen: "img/Slight400.png",
+    pdfManual: "pdfs/Slight.pdf",
     etiquetaUso: "Espacios reducidos",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "Hasta 400 kg" },
@@ -265,6 +278,7 @@ const catalogoMotores = [
     marca: "nice",
     nombre: "Nice / ACM K500",
     imagen: "img/acm_k500.png",
+    pdfManual: "pdfs/Rondo.pdf",
     etiquetaUso: "Locales y Comercios",
     specs: [
       { icono: "⚖️", label: "Peso máx.", valor: "Hasta 170 kg" },
