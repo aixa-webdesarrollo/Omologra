@@ -1829,6 +1829,12 @@ h3.categoria-label-superior {
   position: relative;
 }
 
+#modalImagen {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+}
+
 .modal-img-box img {
   max-width: 100%;
   max-height: 220px;
@@ -1847,6 +1853,17 @@ h3.categoria-label-superior {
   border-radius: 4px;
 }
 
+.modal-badge-logo {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-height: 28px;
+  max-width: 95px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
+}
 .modal-tag {
   display: inline-block;
   font-size: 0.78rem;
@@ -1905,6 +1922,18 @@ h3.categoria-label-superior {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.modal-badge-logo {
+  position: absolute !important;
+  top: 16px !important;
+  left: 16px !important;
+  width: auto !important;
+  height: 28px !important;
+  max-width: 95px !important;
+  object-fit: contain !important;
+  z-index: 5;
+  margin: 0 !important;
 }
 
 .btn-presupuesto-modal {
@@ -2041,4 +2070,17 @@ h3.categoria-label-superior {
   color: #5c6864;
   line-height: 1.45;
   margin-bottom: 0;
+}
+
+.categoria-label-superior {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icono-categoria {
+  width: 1.25em;
+  height: 1.25em;
+  object-fit: contain;
+  flex-shrink: 0;
 }

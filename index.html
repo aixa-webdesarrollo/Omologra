@@ -170,13 +170,7 @@
 <div class="paneles-gama-desplegables">
   <div id="gama-seccional" class="gama-desplegable-bloque" style="display: none;">
     <h3 class="categoria-label-superior">
-      <svg class="icono-categoria" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16"/>
-        <path d="M6 21V8h12v13"/>
-        <line x1="6" y1="11.5" x2="18" y2="11.5"/>
-        <line x1="6" y1="15" x2="18" y2="15"/>
-        <line x1="6" y1="18.5" x2="18" y2="18.5"/>
-      </svg>
+      <img src="img/iconos/icono-seccional.svg" alt="" class="icono-categoria">
       Modelos Puertas Seccionales
       <p class="descripcion-categoria-motor">Ideales para garajes residenciales y comunitarios; se abren verticalmente quedando paralelas al techo sin ocupar espacio exterior.</p>
     </h3>
@@ -185,11 +179,7 @@
 
   <div id="gama-abatible" class="gama-desplegable-bloque" style="display: none;">
     <h3 class="categoria-label-superior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M3 20V5h18v15"/>
-  <path d="M3 5l6 4v11"/>
-  <path d="M21 5l-6 4v11"/>
-</svg>
+      <img src="img/iconos/icono-abatible.svg" alt="" class="icono-categoria">
       Modelos Puertas Abatibles
       <p class="descripcion-categoria-motor">Para puertas de 1 o 2 hojas que giran sobre bisagras hacia el interior o exterior. Solución robusta y silenciosa para viviendas y comunidades.</p>
     </h3>
@@ -198,8 +188,9 @@
 
   <div id="gama-corredera" class="gama-desplegable-bloque" style="display: none;">
     <h3 class="categoria-label-superior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="6" width="12" height="13" rx="1"/>
+      <img src="img/iconos/icono-corredera.svg" alt="" class="icono-categoria">
+      Modelos Puertas Correderas
+      <p class="descripcion-categoria-motor">Para puertas que se deslizan lateralmente sobre un riel. Ideales cuando hay poco espacio de fondo, tanto en garajes particulares como en accesos intensivos.</p>
         <path d="M2 19h20"/>
         <path d="M17 12h4m-2-2l2 2-2 2"/>
       </svg>
@@ -211,11 +202,7 @@
 
   <div id="gama-enrollable" class="gama-desplegable-bloque" style="display: none;">
     <h3 class="categoria-label-superior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="4" y="4" width="16" height="4" rx="1"/>
-  <path d="M5 8v12h14V8"/>
-  <path d="M5 12h14M5 16h14"/>
-</svg>
+      <img src="img/iconos/icono-enrollable.svg" alt="" class="icono-categoria">
       Modelos Persianas Enrollables
       <p class="descripcion-categoria-motor">Para cierres metálicos o persianas de garaje que se enrollan en un eje superior. Aprovechan al máximo la altura y el espacio libre del local o cochera.</p>
     </h3>
@@ -518,6 +505,7 @@
     
     <div class="modal-grid">
       <div class="modal-img-box">
+        <img id="modalMarcaLogo" class="modal-badge-logo" src="" alt="" style="display: none;">
         <span id="modalMarca" class="modal-badge"></span>
         <img id="modalImagen" src="" alt="Motor">
       </div>
@@ -534,10 +522,10 @@
           <strong>¿Qué incluye el kit?</strong>
           <p id="modalKit"></p>
         </div>
-        
+       
         <div class="modal-acciones">
           <a id="modalBtnPresupuesto" href="#contacto" class="btn-presupuesto-modal" onclick="cerrarModalMotor(event, true)">Solicitar Presupuesto</a>
-          <a id="modalBtnPdf" href="#" target="_blank" class="btn-pdf-modal">📄 Descargar Ficha Técnica</a>
+          <a id="modalBtnPdf" href="#" target="_blank" class="btn-pdf-modal">📄 Ficha Técnica</a>
         </div>
       </div>
     </div>

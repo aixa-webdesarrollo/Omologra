@@ -304,7 +304,7 @@ const catalogoMotores = [
     tipo: "enrollable",
     marca: "gamar",
     nombre: "Motores GAMAR",
-    imagen: "img/GAMAR_logo.png",
+    imagen: "img/Gamar-logo.png",
     etiquetaUso: "Próximamente",
     textoBoton: "Consultar Disponibilidad",
     consultaContacto: "Consulta gama GAMAR",
@@ -363,7 +363,7 @@ function construirCatalogoDesdeArray() {
     contenedorLista.innerHTML = motoresDeEsteTipo.map(function (motor) {
       let logoSrc = "img/Nice-logo.png";
       if (motor.marca === "dea") logoSrc = "img/Dea-logo.png";
-      if (motor.marca === "gamar") logoSrc = "img/GAMAR_logo.png";
+      if (motor.marca === "gamar") logoSrc = "img/Gamar-logo.png";
 
       const textoBoton = motor.textoBoton || "Solicitar Presupuesto";
       const textoContacto = motor.consultaContacto || motor.nombre;
@@ -550,7 +550,26 @@ function abrirModalMotor(nombreMotor) {
 
   const textoContacto = motor.consultaContacto || motor.nombre;
 
-  document.getElementById('modalMarca').innerText = motor.marca.toUpperCase();
+    const badgeTexto = document.getElementById('modalMarca');
+  const logoMarca = document.getElementById('modalMarcaLogo');
+
+  // Formatea la marca con la primera letra en mayúscula (ej: "dea" -> "Dea")
+  const marcaFormateada = motor.marca.charAt(0).toUpperCase() + motor.marca.slice(1).toLowerCase();
+
+  badgeTexto.innerText = motor.marca.toUpperCase();
+  logoMarca.src = `img/${marcaFormateada}-logo.png`;
+  logoMarca.alt = motor.marca.toUpperCase();
+
+  logoMarca.onload = function () {
+    logoMarca.style.display = 'block';
+    badgeTexto.style.display = 'none';
+  };
+
+  logoMarca.onerror = function () {
+    logoMarca.style.display = 'none';
+    badgeTexto.style.display = 'inline-block';
+  };
+
   document.getElementById('modalImagen').src = motor.imagen;
   document.getElementById('modalUso').innerText = motor.etiquetaUso;
   document.getElementById('modalTitulo').innerText = motor.nombre;
