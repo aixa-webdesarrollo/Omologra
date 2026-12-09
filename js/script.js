@@ -511,8 +511,9 @@ function desplegarGama(tipo, boton) {
         panel.appendChild(btnCerrar);
       }
 
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+      setTimeout(function () {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
   }
 }
 
