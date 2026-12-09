@@ -1325,30 +1325,31 @@ display: none !important;
     }
     
     .nav {
-        display: grid !important;
-        grid-template-columns: repeat(5, 1fr) !important;
-        gap: 6px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px 18px !important;
         width: 100% !important;
-        text-align: center !important;
-        padding: 0 10px !important;
+        padding: 0 15px !important;
         box-sizing: border-box !important;
+
     }
 
-    .nav a:not(.btn-nav) {
-        display: block !important;
-        font-size: 0.75rem !important;
+    .nav a:not(.btn-nav):not(.btn-nav1) {
+        display: inline-block !important;
+        font-size: 0.85rem !important;
         white-space: nowrap !important;
         padding: 4px 0 !important;
     }
 
-    .nav a.btn-nav {
-        grid-column: 1 / span 5 !important;
-        justify-self: center !important;
-        display: inline-block !important;
-        width: auto !important;
-        min-width: 160px !important;
+    .nav a.btn-nav 
+    .nav a.btn-nav1 {
+        flex-basis: 100% !important;
+        max-width: 200px !important;
+        text-align: center !important;
         padding: 8px 16px !important;
-        margin-top: 10px !important;
+        margin-top: 6px !important;
         font-size: 0.85rem !important;
         border-radius: 6px !important;
         white-space: nowrap !important;
@@ -1388,6 +1389,15 @@ padding: 40px 20px;
 text-align: left;
 }
 /* Catálogo de motores en 1 sola columna móvil */
+.form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+}
+
+#motores {
+    scroll-margin-top: 140px;
+}
+
 .motores-grid-cuatro,
 .gama-completa {
 grid-template-columns: 1fr !important;
@@ -1400,6 +1410,28 @@ grid-column: span 1 !important;
 max-width: 100%;
 width: 100%;
 }
+/* Cabecera verde deplegada en el móvil, apilada en vertical para que no se aplaste */
+.gama-desplegable-bloque .categoria-label-superior {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 8px !important;
+    padding: 15px !important;
+    margin: 20px 0 15px 0 !important;
+}
+.gama-desplegable-bloque .categoria-label-superior h3 {
+    font-size: 1.05rem !important;
+}
+.descripcion-categoria-motor {
+    border-left: none !important;
+    padding-left: 0 !important;
+    margin-top: 4px !important;
+    width: 100% !important;
+    font-size: 0.88rem !important;
+    line-height: 1.4 !important;
+}
+
 .categoria-label-superior {
 font-size: 1.15rem;
 margin: 30px 0 15px 0;
@@ -2109,3 +2141,42 @@ font-size: 1.4rem;
   object-fit: contain;
   flex-shrink: 0;
 }
+
+    /* Fichas técnicas desplegadas adaptadas a móvil */
+    .card-ficha-horizontal {
+        grid-template-columns: 1fr !important;
+        padding: 18px !important;
+        gap: 16px !important;
+        text-align: center !important;
+    }
+
+    .ficha-media {
+        height: 150px !important;
+        width: 100% !important;
+    }
+
+    .ficha-header-linea {
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+
+    .ficha-specs-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        text-align: left !important;
+        background-color: #f8faf9 !important;
+        padding: 12px !important;
+        border-radius: 8px !important;
+    }
+
+    .ficha-accion {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    .ficha-accion button {
+        width: 100% !important;
+        padding: 12px !important;
+    }

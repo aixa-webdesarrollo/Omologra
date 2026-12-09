@@ -19,8 +19,8 @@ const catalogoMotores = [
     tipo: "seccional",
     marca: "dea",
     nombre: "DEA TEO 700",
-    imagen: "img/TEO700.png",
-    pdfManual: "pdfs/TEO700pdf",
+    imagen: "img/Teo700.png",
+    pdfManual: "pdfs/Teo700.pdf",
     etiquetaUso: "Residencial",
     specs: [
       { icono: "⚡", label: "Fuerza", valor: "700 N" },
@@ -341,9 +341,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // === 2. GENERAR LAS TARJETAS HORIZONTALES DESDE EL ARRAY ===
+// === 2. GENERAR LAS TARJETAS HORIZONTALES DESDE EL ARRAY ===
   construirCatalogoDesdeArray();
-  filtrarMotores('todos');
+  filtrarMotores('todos', false); // false evita que la página baje sola al abrir la web
 });
 
 function construirCatalogoDesdeArray() {
@@ -391,7 +391,8 @@ function construirCatalogoDesdeArray() {
           '<div class="ficha-specs-grid">' + specsHTML + '</div>' +
         '</div>' +
         '<div class="ficha-accion">' +
-          '<button class="btn-comprar" onclick="irAContacto(\'' + textoContacto + '\')">' + textoBoton + '</button>' + '<button class="btn-saber-mas" onclick="abrirModalMotor(\'' + motor.nombre + '\')">Ver ficha técnica</button>' +
+          '<button class="btn-comprar" onclick="irAContacto(\'' + textoContacto + '\')">' + textoBoton + '</button>' +
+          '<button class="btn-saber-mas" onclick="abrirModalMotor(\'' + motor.nombre + '\')">Ver ficha técnica</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -401,7 +402,7 @@ function construirCatalogoDesdeArray() {
 let filtroMarcaActual = 'todos';
 
 // === 3. FUNCIÓN DE FILTRADO SUPERIOR (DEA / NICE / TODOS) ===
-function filtrarMotores(marca) {
+function filtrarMotores(marca, hacerScroll = true) {
   filtroMarcaActual = marca;
   const marcaBuscada = marca.toLowerCase().trim();
 
@@ -445,6 +446,9 @@ function filtrarMotores(marca) {
       if (btnAsociado) {
         const plural = tipoPanel.endsWith('l') ? tipoPanel + 'es' : tipoPanel + 's';
         btnAsociado.innerText = 'Ver gama ' + plural;
+        btnAsociado.classList.remove('activa');
+        const tarjetaAsociada = btnAsociado.closest('.motor-card');
+        if (tarjetaAsociada) tarjetaAsociada.classList.remove('activa');
       }
       botonesVerGama.forEach(function (b) { b.style.visibility = 'visible'; });
     } else {
@@ -456,10 +460,25 @@ function filtrarMotores(marca) {
         panel.style.display = 'none';
         panel.classList.remove('abierto');
       }
-botonesVerGama.forEach(function (b) { b.style.visibility = 'hidden'; });
+      botonesVerGama.forEach(function (b) { b.style.visibility = 'hidden'; });
+    }
+  });
+
+  // En móvil, baja suavemente hacia el escaparate cuando el usuario pulsa un filtro
+  if (hacerScroll && window.innerWidth <= 768) {
+    setTimeout(function () {
+      const escaparate = document.querySelector('.escaparate-wrapper');
+      if (escaparate) {
+        const posicion = escaparate.getBoundingClientRect().top + window.scrollY - 135;
+        window.scrollTo({
+          top: posicion,
+          behavior: 'smooth'
+        });
+      }
+    }, 100);
+  }
 }
-});
-}
+
 // === 4. FUNCIÓN INTERACTIVA DE CADA TARJETA (Clic en "Ver gama...") ===
 function desplegarGama(tipo, boton) {
   const panel = document.getElementById('gama-' + tipo);
@@ -512,8 +531,14 @@ function desplegarGama(tipo, boton) {
       }
 
       setTimeout(function () {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
+        const offsetMenu = window.innerWidth <= 768 ? 135 : 100;
+        const posicionPanel = panel.getBoundingClientRect().top + window.scrollY - offsetMenu;
+        window.scrollTo({
+          top: posicionPanel,
+          behavior: 'smooth'
+        });
+      }, 100);
+    }
   }
 }
 
@@ -531,8 +556,7 @@ function irAContacto(nombreMotor) {
     subtitulo.innerHTML = "Has seleccionado el motor <strong>" + nombreMotor + "</strong>. Cuéntanos brevemente cómo es tu puerta y te enviaremos un presupuesto a medida sin compromiso.";
   }
   if (campoAsunto) {
-    // Sustituye "Solicitar Asistencia Técnica" directamente por el motor elegido
-    campoAsunto.value = "Presupuesto - " + nombreMotor; 
+    campoAsunto.value = "Presupuesto - " + nombreMotor;
   }
   if (campoMensaje) {
     campoMensaje.placeholder = "Indícanos medidas aproximadas de la puerta, si es nueva o ya instalada, localidad...";
@@ -540,32 +564,49 @@ function irAContacto(nombreMotor) {
 
   const seccionContacto = document.getElementById('contacto');
   if (seccionContacto) {
-    seccionContacto.scrollIntoView({ behavior: 'smooth' });
+    // Pausa de 100ms para asegurar que en móvil el modal ya devolvió el scroll al body
+    setTimeout(function () {
+      const offsetMenu = window.innerWidth <= 768 ? 135 : 100;
+      const posicion = seccionContacto.getBoundingClientRect().top + window.scrollY - offsetMenu;
+      window.scrollTo({
+        top: posicion,
+        behavior: 'smooth'
+      });
+    }, 100);
   }
 }
+
 window.addEventListener('scroll', function () {
-if (window.scrollY < 400) {
-const titulo = document.getElementById('contacto-titulo');
-const subtitulo = document.getElementById('contacto-texto');
-if (titulo && titulo.innerText !== "Solicitar Asistencia Técnica") {
-titulo.innerText = "Solicitar Asistencia Técnica";
-}
-if (subtitulo && subtitulo.innerText.indexOf("Déjanos tus datos y nos pondremos") === -1) {
-subtitulo.innerText = "Déjanos tus datos y nos pondremos en contacto contigo a la mayor brevedad para solucionar cualquier incidencia en tus puertas automáticas.";
-}
-}
+  if (window.scrollY < 250) {
+    const titulo = document.getElementById('contacto-titulo');
+    const subtitulo = document.getElementById('contacto-texto');
+    const campoAsunto = document.getElementById('asunto');
+    const campoMensaje = document.getElementById('mensaje');
+
+    if (titulo && titulo.innerText !== "Solicitar Asistencia Técnica") {
+      titulo.innerText = "Solicitar Asistencia Técnica";
+    }
+    if (subtitulo && subtitulo.innerText.indexOf("Déjanos tus datos y nos pondremos") === -1) {
+      subtitulo.innerText = "Déjanos tus datos y nos pondremos en contacto contigo a la mayor brevedad para solucionar cualquier incidencia en tus puertas automáticas.";
+    }
+    if (campoAsunto && campoAsunto.value !== "Solicitar Asistencia Técnica") {
+      campoAsunto.value = "Solicitar Asistencia Técnica";
+    }
+    if (campoMensaje && campoMensaje.placeholder !== "Describe brevemente qué necesitas...") {
+      campoMensaje.placeholder = "Describe brevemente qué necesitas...";
+    }
+  }
 });
 
+// === 6. VENTANA MODAL DE FICHA TÉCNICA ===
 function abrirModalMotor(nombreMotor) {
   const motor = catalogoMotores.find(m => m.nombre === nombreMotor);
   if (!motor) return;
 
   const textoContacto = motor.consultaContacto || motor.nombre;
-
-    const badgeTexto = document.getElementById('modalMarca');
+  const badgeTexto = document.getElementById('modalMarca');
   const logoMarca = document.getElementById('modalMarcaLogo');
 
-  // Formatea la marca con la primera letra en mayúscula (ej: "dea" -> "Dea")
   const marcaFormateada = motor.marca.charAt(0).toUpperCase() + motor.marca.slice(1).toLowerCase();
 
   badgeTexto.innerText = motor.marca.toUpperCase();
@@ -587,7 +628,6 @@ function abrirModalMotor(nombreMotor) {
   document.getElementById('modalTitulo').innerText = motor.nombre;
   document.getElementById('modalDescripcion').innerText = motor.descripcionLarga || "Automatismo profesional de alto rendimiento. Contacta con nuestro equipo técnico para asesoramiento personalizado.";
 
-  // Rellena las especificaciones
   const lista = document.getElementById('modalListaSpecs');
   lista.innerHTML = '';
   const datos = motor.fichaTecnica || motor.specs.map(s => s.label + ': ' + s.valor);
@@ -597,7 +637,6 @@ function abrirModalMotor(nombreMotor) {
     lista.appendChild(li);
   });
 
-  // Muestra u oculta el bloque del kit
   const kitBox = document.getElementById('modalKitBox');
   if (motor.incluyeKit) {
     kitBox.style.display = 'block';
@@ -606,7 +645,6 @@ function abrirModalMotor(nombreMotor) {
     kitBox.style.display = 'none';
   }
 
-  // Conecta el botón de presupuesto del modal con tu función irAContacto
   const btnPresupuesto = document.getElementById('modalBtnPresupuesto');
   btnPresupuesto.onclick = function (e) {
     e.preventDefault();
@@ -614,7 +652,6 @@ function abrirModalMotor(nombreMotor) {
     irAContacto(textoContacto);
   };
 
-  // Muestra u oculta el PDF si existe
   const btnPdf = document.getElementById('modalBtnPdf');
   if (motor.pdfManual) {
     btnPdf.style.display = 'inline-flex';
