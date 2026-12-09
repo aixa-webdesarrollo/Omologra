@@ -518,18 +518,29 @@ function desplegarGama(tipo, boton) {
 
 // === 5. TEXTOS DINÁMICOS DEL FORMULARIO DE CONTACTO ===
 function irAContacto(nombreMotor) {
-const titulo = document.getElementById('contacto-titulo');
-const subtitulo = document.getElementById('contacto-texto');
-if (titulo) {
-titulo.innerText = "Solicitar Presupuesto para Automatismo";
-}
-if (subtitulo) {
-subtitulo.innerHTML = "Has seleccionado el motor <strong>" + nombreMotor + "</strong>. Cuéntanos brevemente cómo es tu puerta y te enviaremos un presupuesto a medida sin compromiso.";
-}
-const seccionContacto = document.getElementById('contacto');
-if (seccionContacto) {
-seccionContacto.scrollIntoView({ behavior: 'smooth' });
-}
+  const titulo = document.getElementById('contacto-titulo');
+  const subtitulo = document.getElementById('contacto-texto');
+  const campoAsunto = document.getElementById('asunto');
+  const campoMensaje = document.getElementById('mensaje');
+
+  if (titulo) {
+    titulo.innerText = "Solicitar Presupuesto";
+  }
+  if (subtitulo) {
+    subtitulo.innerHTML = "Has seleccionado el motor <strong>" + nombreMotor + "</strong>. Cuéntanos brevemente cómo es tu puerta y te enviaremos un presupuesto a medida sin compromiso.";
+  }
+  if (campoAsunto) {
+    // Sustituye "Solicitar Asistencia Técnica" directamente por el motor elegido
+    campoAsunto.value = "Presupuesto - " + nombreMotor; 
+  }
+  if (campoMensaje) {
+    campoMensaje.placeholder = "Indícanos medidas aproximadas de la puerta, si es nueva o ya instalada, localidad...";
+  }
+
+  const seccionContacto = document.getElementById('contacto');
+  if (seccionContacto) {
+    seccionContacto.scrollIntoView({ behavior: 'smooth' });
+  }
 }
 window.addEventListener('scroll', function () {
 if (window.scrollY < 400) {
