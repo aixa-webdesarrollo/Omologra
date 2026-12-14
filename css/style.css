@@ -1343,7 +1343,7 @@ display: none !important;
         padding: 4px 0 !important;
     }
 
-    .nav a.btn-nav 
+    .nav a.btn-nav, 
     .nav a.btn-nav1 {
         flex-basis: 100% !important;
         max-width: 200px !important;
