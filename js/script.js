@@ -599,6 +599,8 @@ window.addEventListener('scroll', function () {
 });
 
 // === 6. VENTANA MODAL DE FICHA TÉCNICA ===
+const PIXEL_TRANSPARENTE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 function abrirModalMotor(nombreMotor) {
   const motor = catalogoMotores.find(m => m.nombre === nombreMotor);
   if (!motor) return;
@@ -606,13 +608,17 @@ function abrirModalMotor(nombreMotor) {
   const textoContacto = motor.consultaContacto || motor.nombre;
   const badgeTexto = document.getElementById('modalMarca');
   const logoMarca = document.getElementById('modalMarcaLogo');
+  const imgMotor = document.getElementById('modalImagen');
 
   const marcaFormateada = motor.marca.charAt(0).toUpperCase() + motor.marca.slice(1).toLowerCase();
 
+  // 1. Limpiamos estado previo del logo
+  logoMarca.style.display = 'none';
+  logoMarca.src = PIXEL_TRANSPARENTE;
   badgeTexto.innerText = motor.marca.toUpperCase();
-  logoMarca.src = `img/${marcaFormateada}-logo.png`;
-  logoMarca.alt = motor.marca.toUpperCase();
+  badgeTexto.style.display = 'inline-block';
 
+  // 2. Eventos de carga ANTES de asignar la ruta real
   logoMarca.onload = function () {
     logoMarca.style.display = 'block';
     badgeTexto.style.display = 'none';
@@ -623,7 +629,15 @@ function abrirModalMotor(nombreMotor) {
     badgeTexto.style.display = 'inline-block';
   };
 
-  document.getElementById('modalImagen').src = motor.imagen;
+  logoMarca.alt = motor.marca.toUpperCase();
+  logoMarca.src = `img/${marcaFormateada}-logo.png`;
+
+  // 3. Asignamos imagen del motor de forma segura (evita error si motor.imagen está vacío)
+  imgMotor.src = PIXEL_TRANSPARENTE;
+  imgMotor.alt = motor.nombre;
+  imgMotor.src = motor.imagen || PIXEL_TRANSPARENTE;
+
+  // 4. Textos y especificaciones
   document.getElementById('modalUso').innerText = motor.etiquetaUso;
   document.getElementById('modalTitulo').innerText = motor.nombre;
   document.getElementById('modalDescripcion').innerText = motor.descripcionLarga || "Automatismo profesional de alto rendimiento. Contacta con nuestro equipo técnico para asesoramiento personalizado.";
@@ -637,6 +651,7 @@ function abrirModalMotor(nombreMotor) {
     lista.appendChild(li);
   });
 
+  // 5. Caja de Kit
   const kitBox = document.getElementById('modalKitBox');
   if (motor.incluyeKit) {
     kitBox.style.display = 'block';
@@ -645,6 +660,7 @@ function abrirModalMotor(nombreMotor) {
     kitBox.style.display = 'none';
   }
 
+  // 6. Botones de acción
   const btnPresupuesto = document.getElementById('modalBtnPresupuesto');
   btnPresupuesto.onclick = function (e) {
     e.preventDefault();
@@ -668,5 +684,9 @@ function cerrarModalMotor(event, forzar = false) {
   if (forzar || event.target.id === 'modalMotor') {
     document.getElementById('modalMotor').classList.remove('activo');
     document.body.style.overflow = '';
+
+    // Limpiamos imágenes al cerrar para que no parpadeen en la siguiente apertura
+    document.getElementById('modalImagen').src = PIXEL_TRANSPARENTE;
+    document.getElementById('modalMarcaLogo').src = PIXEL_TRANSPARENTE;
   }
 }
